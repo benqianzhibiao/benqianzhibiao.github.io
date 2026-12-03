@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent="cyber">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA // 创意开发者个人主页</title>
+  <meta name="description" content="探索代码、设计与交互艺术的科技暗黑风个人创意主页。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 动态交互粒子网络背景 -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <!-- 科技网格与光晕氛围层 -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="ambient-orb orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb orb-2" aria-hidden="true"></div>
+
+  <!-- 顶部玻璃拟态导航栏 -->
+  <header class="navbar glass">
+    <a href="#hero" class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-text">NOVA<span class="accent">.DEV</span></span>
+    </a>
+
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#about" class="nav-link">关于</a>
+      <a href="#projects" class="nav-link">作品</a>
+      <a href="#terminal" class="nav-link">终端</a>
+      <a href="#contact" class="nav-link">联系</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="theme-switcher" role="group" aria-label="切换霓虹主题色">
+        <button class="theme-btn active" data-theme="cyber" title="赛博青蓝" aria-label="赛博青蓝"></button>
+        <button class="theme-btn" data-theme="violet" title="霓虹紫电" aria-label="霓虹紫电"></button>
+        <button class="theme-btn" data-theme="emerald" title="矩阵翠绿" aria-label="矩阵翠绿"></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero 首屏 -->
+    <section id="hero" class="hero container">
+      <div class="hero-content reveal">
+        <div class="status-pill glass">
+          <span class="pulse-dot"></span>
+          <span>在线 · 开放创意合作与交流</span>
+        </div>
+
+        <h1 class="hero-title">
+          你好，我是 <span class="gradient-text">你的名字</span><br />
+          用代码构建<span class="gradient-text">有温度的未来</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          <span class="mono-prefix">&gt;_</span>
+          <span id="typewriter" class="typewriter-text">创意全栈开发者 / 交互体验设计师</span>
+          <span class="cursor-blink">|</span>
+        </p>
+
+        <p class="hero-desc">
+          热衷于将前沿技术、流体动效与极简美学融合在一起。点击页面任意位置可触发粒子脉冲，也可以在下方终端输入命令探索更多关于我的信息。
+        </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary magnetic">
+            <span>探索作品集</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#terminal" class="btn btn-glass magnetic">
+            <span>启动交互终端</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 右侧 3D 悬浮科技名片 -->
+      <div class="hero-visual reveal">
+        <div class="holo-card glass tilt-card" id="hero-card">
+          <div class="card-glare"></div>
+          <div class="holo-header">
+            <div class="avatar-ring">
+              <div class="avatar-core">N</div>
+            </div>
+            <div class="holo-meta">
+              <div class="holo-name">NOVA STUDIO</div>
+              <div class="holo-role mono">ID: #2026-CREATIVE</div>
+            </div>
+            <span class="holo-badge mono">PRO</span>
+          </div>
+
+          <div class="holo-stats">
+            <div class="stat-item">
+              <span class="stat-value gradient-text">4+</span>
+              <span class="stat-label">年创作经验</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value gradient-text">28</span>
+              <span class="stat-label">上线项目</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value gradient-text">∞</span>
+              <span class="stat-label">好奇心</span>
+            </div>
+          </div>
+
+          <div class="holo-footer mono">
+            <span>LOC: EARTH / UTC+8</span>
+            <span id="live-clock">--:--:--</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento 网格：关于我与技能矩阵 -->
+    <section id="about" class="section container">
+      <div class="section-header reveal">
+        <span class="section-tag mono">01 // ABOUT ME</span>
+        <h2 class="section-title">关于我 &amp; 技能矩阵</h2>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card bento-large glass spotlight-card reveal">
+          <h3>数字工匠与视觉探索者</h3>
+          <p>
+            我相信优秀的数字产品不仅是功能的堆砌，更应该带来令人愉悦的微交互与沉浸感。平时喜欢折腾 WebGL、创意前端动效、AI 工具链以及独立产品原型设计。
+          </p>
+          <div class="tag-cloud">
+            <span class="pill">Creative Coding</span>
+            <span class="pill">UI / UX 动效</span>
+            <span class="pill">AI 应用开发</span>
+            <span class="pill">独立产品</span>
+          </div>
+        </article>
+
+        <article class="bento-card glass spotlight-card reveal">
+          <span class="card-kicker mono">CURRENTLY</span>
+          <h3>正在探索</h3>
+          <ul class="focus-list">
+            <li><span class="dot"></span>生成式界面与 AI Agent 交互</li>
+            <li><span class="dot"></span>轻量级 Canvas / WebGL 视觉实验</li>
+            <li><span class="dot"></span>极致性能的零依赖 Web 应用</li>
+          </ul>
+        </article>
+
+        <article class="bento-card glass spotlight-card reveal">
+          <span class="card-kicker mono">TECH STACK</span>
+          <h3>常用技术栈</h3>
+          <div class="skill-bars">
+            <div class="skill-row">
+              <span>HTML / CSS / JS</span>
+              <div class="bar"><div class="fill" style="width: 95%"></div></div>
+            </div>
+            <div class="skill-row">
+              <span>TypeScript / React</span>
+              <div class="bar"><div class="fill" style="width: 88%"></div></div>
+            </div>
+            <div class="skill-row">
+              <span>Node.js / Python</span>
+              <div class="bar"><div class="fill" style="width: 82%"></div></div>
+            </div>
+            <div class="skill-row">
+              <span>Canvas / Motion</span>
+              <div class="bar"><div class="fill" style="width: 90%"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card bento-wide glass spotlight-card reveal">
+          <div class="quote-wrap">
+            <span class="quote-mark">“</span>
+            <p class="quote-text">任何足够先进的技术，初看都与魔法无异。我希望用每一行代码，在屏幕上创造一点点这样的魔法。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 精选作品集 -->
+    <section id="projects" class="section container">
+      <div class="section-header reveal">
+        <span class="section-tag mono">02 // SELECTED WORKS</span>
+        <h2 class="section-title">精选创意作品</h2>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card glass spotlight-card tilt-card reveal">
+          <div class="card-glare"></div>
+          <div class="project-preview preview-1">
+            <div class="preview-orb"></div>
+            <span class="project-index mono">01</span>
+          </div>
+          <div class="project-body">
+            <div class="project-tags mono">
+              <span>Canvas</span>
+              <span>Audio API</span>
+            </div>
+            <h3>Aether 声波可视化引擎</h3>
+            <p>基于 Web Audio API 与粒子物理引擎打造的实时音乐视觉化实验，支持麦克风输入与自定义着色器。</p>
+            <a href="#contact" class="project-link">
+              <span>查看详情</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card glass spotlight-card tilt-card reveal">
+          <div class="card-glare"></div>
+          <div class="project-preview preview-2">
+            <div class="preview-grid"></div>
+            <span class="project-index mono">02</span>
+          </div>
+          <div class="project-body">
+            <div class="project-tags mono">
+              <span>AI Tool</span>
+              <span>UI Design</span>
+            </div>
+            <h3>Pulse AI 灵感画板</h3>
+            <p>面向设计师与开发者的暗黑风无限画布工具，集成了实时提示词生成与多节点工作流编排。</p>
+            <a href="#contact" class="project-link">
+              <span>查看详情</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card glass spotlight-card tilt-card reveal">
+          <div class="card-glare"></div>
+          <div class="project-preview preview-3">
+            <div class="preview-rings"></div>
+            <span class="project-index mono">03</span>
+          </div>
+          <div class="project-body">
+            <div class="project-tags mono">
+              <span>Open Source</span>
+              <span>CLI</span>
+            </div>
+            <h3>HyperTerm 极简开发套件</h3>
+            <p>一套轻量级命令行效率工具与配色方案，帮助开发者在终端中获得更优雅的视觉与操作体验。</p>
+            <a href="#contact" class="project-link">
+              <span>查看详情</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 互动彩蛋：网页迷你终端 -->
+    <section id="terminal" class="section container">
+      <div class="section-header reveal">
+        <span class="section-tag mono">03 // INTERACTIVE CONSOLE</span>
+        <h2 class="section-title">交互式迷你终端</h2>
+      </div>
+
+      <div class="terminal-window glass reveal">
+        <div class="terminal-bar">
+          <div class="terminal-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="terminal-title mono">guest@nova-os: ~</span>
+          <span class="terminal-hint mono">输入 help 查看命令</span>
+        </div>
+
+        <div class="terminal-body mono" id="terminal-output" aria-live="polite">
+          <div class="term-line accent">Welcome to NOVA OS v2.6 — Creative Interactive Shell</div>
+          <div class="term-line muted">试试输入 <span class="cmd-chip" data-cmd="help">help</span>、<span class="cmd-chip" data-cmd="about">about</span>、<span class="cmd-chip" data-cmd="skills">skills</span>、<span class="cmd-chip" data-cmd="theme">theme</span> 或 <span class="cmd-chip" data-cmd="surprise">surprise</span>（也可以直接点击高亮命令）。</div>
+        </div>
+
+        <form class="terminal-input-row mono" id="terminal-form" autocomplete="off">
+          <span class="prompt">guest@nova:~$</span>
+          <input
+            type="text"
+            id="terminal-input"
+            placeholder="输入命令并回车..."
+            aria-label="终端命令输入框"
+          />
+        </form>
+      </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section id="contact" class="section container">
+      <div class="contact-box glass spotlight-card reveal">
+        <span class="section-tag mono">04 // CONNECT</span>
+        <h2 class="section-title">一起创造点酷东西？</h2>
+        <p class="contact-desc">
+          无论是项目合作、技术交流，还是单纯想打个招呼，都欢迎随时联系我。
+        </p>
+
+        <div class="contact-actions">
+          <button class="btn btn-primary magnetic" id="copy-email-btn" data-email="hello@yourdomain.com">
+            <span>复制邮箱：hello@yourdomain.com</span>
+          </button>
+          <div class="social-links">
+            <a href="https://github.com/" target="_blank" rel="noreferrer" class="social-btn glass">GitHub</a>
+            <a href="https://x.com/" target="_blank" rel="noreferrer" class="social-btn glass">X / Twitter</a>
+            <a href="mailto:hello@yourdomain.com" class="social-btn glass">Email</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p class="mono">© 2026 NOVA. Crafted with pure HTML, CSS &amp; JS.</p>
+  </footer>
+
+  <!-- 复制成功提示 -->
+  <div id="toast" class="toast glass mono" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
